@@ -76,7 +76,7 @@ export default function Result() {
             <Card>
               <CardContent>
                 <Table>
-                  <TableCaption>Total Patients</TableCaption>
+                  <TableCaption>Total Patients (Not included ED)</TableCaption>
                   <TableHeader>
                     <TableRow>
                       <TableHead></TableHead>
