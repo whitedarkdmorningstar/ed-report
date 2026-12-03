@@ -39,6 +39,9 @@ export default function Result() {
     let III = 0;
 
     for (const [key, value] of Object.entries(counter.total)) {
+      // Fixed: Remove ED count from the total count since it is already displayed in a separate table
+      if (key === "ED") continue;
+
       I += value.I;
       II += value.II;
       III += value.III;
