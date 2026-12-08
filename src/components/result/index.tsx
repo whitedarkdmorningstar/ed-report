@@ -156,7 +156,7 @@ export default function Result() {
             <Card>
               <CardContent>
                 <Table>
-                  <TableCaption>ED Patients</TableCaption>
+                  <TableCaption>ED Patients (Entry)</TableCaption>
                   <TableHeader>
                     <TableRow>
                       <TableHead></TableHead>
@@ -192,7 +192,7 @@ export default function Result() {
           <Card>
             <CardContent>
               <Table>
-                <TableCaption>ED Patients</TableCaption>
+                <TableCaption>ED Patients (Out)</TableCaption>
                 <TableHeader>
                   <TableRow>
                     <TableHead>Speciality</TableHead>
