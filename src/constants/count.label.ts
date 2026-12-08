@@ -57,7 +57,4 @@ export const DEFAULT_ED_COUNTER: EDCounter = {
 export const DEFAULT_COUNTER: Counter = {
   total: DEFAULT_TOTAL_COUNTER,
   ED: DEFAULT_ED_COUNTER,
-  ADMIT: 0,
-  DOG_BITE: 0,
-  BD: 0,
 };

@@ -76,7 +76,43 @@ export default function Result() {
             <Card>
               <CardContent>
                 <Table>
-                  <TableCaption>Total Patients (Not included ED)</TableCaption>
+                  <TableCaption>Total Patients</TableCaption>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead></TableHead>
+                      <TableHead className={"text-right"}>Cat I</TableHead>
+                      <TableHead className={"text-right"}>Cat II</TableHead>
+                      <TableHead className={"text-right"}>Cat III</TableHead>
+                      <TableHead className={"text-right"}>Total</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    <TableRow>
+                      <TableCell>{"Total Patients"}</TableCell>
+                      <TableCell className="text-right">
+                        {counter.total.ED.I + cat.I}
+                      </TableCell>
+                      <TableCell className="text-right">
+                        {counter.total.ED.II + cat.II}
+                      </TableCell>
+                      <TableCell className="text-right">
+                        {counter.total.ED.III + cat.III}
+                      </TableCell>
+                      <TableCell className="text-right">
+                        {counter.total.ED.I +
+                          counter.total.ED.II +
+                          counter.total.ED.III +
+                          cat.total}
+                      </TableCell>
+                    </TableRow>
+                  </TableBody>
+                </Table>
+              </CardContent>
+            </Card>
+            <Card>
+              <CardContent>
+                <Table>
+                  <TableCaption>Non-ED Patients</TableCaption>
                   <TableHeader>
                     <TableRow>
                       <TableHead></TableHead>
@@ -152,30 +188,6 @@ export default function Result() {
                 </Table>
               </CardContent>
             </Card>
-            <Card className="hidden md:block">
-              <CardContent>
-                <Table>
-                  <TableBody>
-                    <TableRow>
-                      <TableCell>Dog Bite</TableCell>
-                      <TableCell className="text-right">
-                        {counter.DOG_BITE}
-                      </TableCell>
-                    </TableRow>
-                    <TableRow>
-                      <TableCell>Brought Death</TableCell>
-                      <TableCell className="text-right">{counter.BD}</TableCell>
-                    </TableRow>
-                    <TableRow>
-                      <TableCell>Please Admit</TableCell>
-                      <TableCell className="text-right">
-                        {counter.ADMIT}
-                      </TableCell>
-                    </TableRow>
-                  </TableBody>
-                </Table>
-              </CardContent>
-            </Card>
           </div>
           <Card>
             <CardContent>
@@ -203,30 +215,6 @@ export default function Result() {
                     <TableHead className="text-end">{edOutTotal}</TableHead>
                   </TableRow>
                 </TableFooter>
-              </Table>
-            </CardContent>
-          </Card>
-          <Card className="md:hidden">
-            <CardContent>
-              <Table>
-                <TableBody>
-                  <TableRow>
-                    <TableCell>Dog Bite</TableCell>
-                    <TableCell className="text-right">
-                      {counter.DOG_BITE}
-                    </TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>Brought Death</TableCell>
-                    <TableCell className="text-right">{counter.BD}</TableCell>
-                  </TableRow>
-                  <TableRow>
-                    <TableCell>Please Admit</TableCell>
-                    <TableCell className="text-right">
-                      {counter.ADMIT}
-                    </TableCell>
-                  </TableRow>
-                </TableBody>
               </Table>
             </CardContent>
           </Card>

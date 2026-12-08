@@ -30,9 +30,6 @@ export type EDCounter = {
 export type Counter = {
   total: TotalCounter;
   ED: EDCounter;
-  BD: number;
-  DOG_BITE: number;
-  ADMIT: number;
 };
 
 export interface StoredCounter extends Counter {

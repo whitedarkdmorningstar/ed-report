@@ -7,7 +7,6 @@ import { FieldGroup, FieldSet } from "../ui/field";
 import { Separator } from "../ui/separator";
 import EDCounter from "./ed-counter";
 import Header from "./header";
-import NumberInput from "./number-input";
 import TotalCounter, { TotalCategories } from "./total-counter";
 
 export default function Counter() {
@@ -39,15 +38,6 @@ export default function Counter() {
             </CardContent>
           </Card>
         </div>
-        <Card>
-          <CardContent>
-            <FieldGroup className="grid grid-cols-1 lg:grid-cols-2">
-              <NumberInput label={"Dog Bite"} value={"DOG_BITE"} />
-              <NumberInput label={"Please Admit"} value={"ADMIT"} />
-              <NumberInput label={"Brought Death"} value={"BD"} />
-            </FieldGroup>
-          </CardContent>
-        </Card>
       </FieldGroup>
     </FieldSet>
   );
