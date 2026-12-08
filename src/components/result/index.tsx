@@ -200,14 +200,16 @@ export default function Result() {
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {ED_COUNTER_LABELS.map((e) => (
-                    <TableRow key={e.value}>
-                      <TableCell>{e.label}</TableCell>
-                      <TableCell className="text-end">
-                        {counter.ED[e.value]}
-                      </TableCell>
-                    </TableRow>
-                  ))}
+                  {ED_COUNTER_LABELS.map((e) =>
+                    counter.ED[e.value] === 0 ? null : (
+                      <TableRow key={e.value}>
+                        <TableCell>{e.label}</TableCell>
+                        <TableCell className="text-end">
+                          {counter.ED[e.value]}
+                        </TableCell>
+                      </TableRow>
+                    ),
+                  )}
                 </TableBody>
                 <TableFooter>
                   <TableRow>
