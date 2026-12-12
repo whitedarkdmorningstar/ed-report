@@ -89,7 +89,7 @@ export function ButtonBadge(props: {
               ? "bg-yellow-500! dark:bg-yellow-600!"
               : "bg-green-600 dark:bg-green-800!",
         )}
-        size={"icon"}
+        size={"icon-lg"}
         disabled={props.disabled}
         onClick={props.onClick}
       >

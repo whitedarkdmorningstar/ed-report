@@ -39,10 +39,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body>
         <ThemeProvider>
           <CounterProvider>
-            <div id={"ed-report"} className="bg-background text-foreground p-4">
+            <main
+              id={"ed-report"}
+              className="bg-background text-foreground p-4 md:fixed md:inset-0 md:flex md:items-center md:justify-center"
+            >
               {children}
               <Toaster />
-            </div>
+            </main>
           </CounterProvider>
         </ThemeProvider>
       </body>
