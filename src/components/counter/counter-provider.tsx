@@ -11,7 +11,8 @@ import {
   useState,
 } from "react";
 
-const MAX_UNDO_STEPS = 10;
+const MAX_UNDO_STEPS = 5;
+export const STORE_KEY = "draft";
 
 interface CounterContext {
   date: Date | null;
@@ -27,6 +28,10 @@ interface CounterContext {
   ) => void;
   undo: () => void;
   redo: () => void;
+  saveDraft: () => void;
+  restoreDraft: () => void;
+  hasDraft: boolean | null;
+  resetCounter: () => void;
 }
 
 const counterContext = createContext<CounterContext | null>(null);
@@ -36,6 +41,28 @@ export function CounterProvider({ children }: { children: ReactNode }) {
   const [history, setHistory] = useState<Counter[]>([]);
   const [redoStack, setRedoStack] = useState<Counter[]>([]);
   const [counter, setCounter] = useState<Counter>(DEFAULT_COUNTER);
+  const [hasDraft, setHasDraft] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    const raw = localStorage.getItem(STORE_KEY);
+
+    setHasDraft(Boolean(raw));
+  }, []);
+
+  const restoreDraft = useCallback(() => {
+    if (!hasDraft) return;
+
+    const raw = localStorage.getItem(STORE_KEY);
+
+    if (raw) {
+      const oldData = JSON.parse(raw) as Counter;
+      setCounter(oldData);
+    }
+  }, [hasDraft]);
+
+  const saveDraft = useCallback(() => {
+    localStorage.setItem(STORE_KEY, JSON.stringify(counter));
+  }, [counter]);
 
   useEffect(() => {
     if (history.length === 0) return;
@@ -126,6 +153,12 @@ export function CounterProvider({ children }: { children: ReactNode }) {
     setCounter((prev) => ({ ...prev, [key]: value }));
   };
 
+  const resetCounter = useCallback(() => {
+    setCounter(DEFAULT_COUNTER);
+    setHistory([]);
+    setRedoStack([]);
+  }, []);
+
   const value = {
     date,
     canUndo: history.length > 0,
@@ -137,6 +170,10 @@ export function CounterProvider({ children }: { children: ReactNode }) {
     increment,
     undo,
     redo,
+    saveDraft,
+    restoreDraft,
+    hasDraft,
+    resetCounter,
   };
 
   return (

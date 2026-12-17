@@ -41,9 +41,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <CounterProvider>
             <main
               id={"ed-report"}
-              className="bg-background text-foreground p-4 md:fixed md:inset-0 md:flex md:items-center md:justify-center"
+              className="bg-background text-foreground p-4"
             >
-              {children}
+              <div className="mx-auto w-full max-w-2xl">{children}</div>
               <Toaster />
             </main>
           </CounterProvider>

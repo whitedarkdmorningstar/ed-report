@@ -11,7 +11,7 @@ import TotalCounter, { TotalCategories } from "./total-counter";
 
 export default function Counter() {
   return (
-    <FieldSet className="w-full max-w-2xl">
+    <FieldSet className="w-full">
       <Header />
       <FieldGroup>
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">

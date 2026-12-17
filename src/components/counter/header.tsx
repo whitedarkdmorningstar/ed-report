@@ -3,7 +3,10 @@
 import { ArrowRightIcon, Redo2Icon, Undo2Icon } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useCallback } from "react";
+import ResetWarning from "../dialogs/reset-warning";
+import RestoreWarning from "../dialogs/restore-warning";
 import { Button } from "../ui/button";
+import { Dialog, DialogTrigger } from "../ui/dialog";
 import {
   Field,
   FieldContent,
@@ -14,7 +17,8 @@ import { toast } from "../ui/toast";
 import { useCounter } from "./counter-provider";
 
 export default function Header() {
-  const { undo, redo, canRedo, canUndo, date, counter } = useCounter();
+  const { undo, redo, canRedo, canUndo, date, counter, hasDraft, saveDraft } =
+    useCounter();
   const router = useRouter();
 
   const handleShowResult = useCallback(() => {
@@ -36,20 +40,41 @@ export default function Header() {
 
   return (
     <>
-      <FieldLegend>ED Report</FieldLegend>
-      <FieldDescription>{date?.toDateString()}</FieldDescription>
+      <div className="flex flex-row items-center gap-2">
+        <div className="flex-1">
+          <FieldLegend>ED Report</FieldLegend>
+          <FieldDescription>{date?.toDateString()}</FieldDescription>
+        </div>
+        <Dialog>
+          <DialogTrigger
+            render={<Button variant={"destructive"}>Restore</Button>}
+          />
+          <RestoreWarning />
+        </Dialog>
+        {hasDraft !== null && (
+          <Button disabled={!canUndo} onClick={saveDraft}>
+            Save
+          </Button>
+        )}
+      </div>
       <FieldContent>
         <div className={"flex flex-row items-center justify-between gap-4"}>
           <Field orientation={"horizontal"}>
             <Button disabled={!canUndo} onClick={undo} variant={"outline"}>
-              <Undo2Icon /> Undo
+              <Undo2Icon className="hidden" /> Undo
             </Button>
             <Button disabled={!canRedo} onClick={redo} variant={"outline"}>
-              <Redo2Icon /> Redo
+              <Redo2Icon className="hidden" /> Redo
             </Button>
+            <Dialog>
+              <DialogTrigger
+                render={<Button variant={"destructive"}>Reset</Button>}
+              />
+              <ResetWarning />
+            </Dialog>
           </Field>
-          <Button disabled={!canUndo} onClick={handleShowResult}>
-            Show Result <ArrowRightIcon />
+          <Button onClick={handleShowResult}>
+            Show Result <ArrowRightIcon className="hidden" />
           </Button>
         </div>
       </FieldContent>
